@@ -119,8 +119,8 @@ export async function runRouteOob1405(env, opts) {
   const AIO_POLL_TIMEOUT_MS = 600;
   const AIO_POLL_INTERVAL_MS = 10;
   const UMA_MAX_BATCHES = 512;
-  const UMA_MAX_PROBES = 400;
-  const UMA_MAP_ATTEMPTS = 12;
+  const UMA_MAX_PROBES = 600;
+  const UMA_MAP_ATTEMPTS = 16;
   const CPU_GET_RVA = 0x2ba70;   /* sys487 cpuset_getaffinity */
   const CPU_SET_RVA = 0x2bd00;   /* sys488 cpuset_setaffinity */
   const CPU_GET_BYTES = [0x48, 0xc7, 0xc0, 0xe7, 0x01, 0x00, 0x00,
@@ -2418,7 +2418,7 @@ const HEN_KEXEC_MAP_HI = 9;
          after a 500 ms settle, so this localizes a crash to preflight vs UMA
          without sitting inside the mapped KQ trigger window. */
       if (kqTraceLevel >= 3)
-        rawReport("OOB KQ PRE-UMA rounds=5 pool=" + aioRequestedN);
+        rawReport("OOB KQ PRE-UMA rounds=8 pool=" + aioRequestedN);
       /* Use the fresh calibration's own route socket for the exact probes.
          The older route socket opened before calibration does not receive the
          post-calibration miss report on this kernel.  Close the old socket;
@@ -2428,7 +2428,7 @@ const HEN_KEXEC_MAP_HI = 9;
       so = -1;
       let freshCal = null, freshErr = null;
       let freshWhy = "";
-      for (let round = 1; round <= 5; round++) {
+      for (let round = 1; round <= 8; round++) {
         freshCal = null;
         freshErr = null;
         if (kqTraceLevel >= 3 && round > 1) {
@@ -2469,11 +2469,12 @@ const HEN_KEXEC_MAP_HI = 9;
         }
         report("OOB KQ REFRESH round=" + round +
           " failed reason=" + freshWhy);
-        if (round < 5) {
-          /* Progressive back-off: 500ms after round 1, 1000ms after round 2,
-             then 1500ms, 2000ms.  Later rounds need more settle time because
-             the UMA per-CPU cache has accumulated more noise. */
-          var backoff = Math.min(500 * round, 2000);
+        if (round < 8) {
+          /* Progressive back-off: 600ms after round 1, 1200ms after round 2,
+             then 1800ms, 2400ms, capped at 3000ms.  Later rounds need more
+             settle time because the UMA per-CPU cache has accumulated more
+             noise from failed calibrations. */
+          var backoff = Math.min(600 * round, 3000);
           await new Promise(function (resolve) { setTimeout(resolve, backoff); });
         }
       }

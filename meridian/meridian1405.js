@@ -2390,8 +2390,8 @@
        exact UMA run and succeeded; the auto path previously started the exact
        run immediately and crashed in UMA.  Let the preflight heap settle and
        invoke GC before the exact run. */
-    var baseCooldown = parseInt(PARAMS.get("cooldownMs") || "4000", 10);
-    if (!(baseCooldown >= 0 && baseCooldown <= 15000)) baseCooldown = 4000;
+    var baseCooldown = parseInt(PARAMS.get("cooldownMs") || "6000", 10);
+    if (!(baseCooldown >= 0 && baseCooldown <= 15000)) baseCooldown = 6000;
     /* Adaptive cooldown: each chain retry adds WebKit heap churn from torn-down
        FontFace objects, abandoned ArrayBuffers, and GC-deferred StringImpl
        sweeps.  Scale cooldown with retry pressure so the kernel UMA phase
@@ -2416,15 +2416,22 @@
     return new Promise(function (resolve) {
       setTimeout(resolve, cooldownMs);
     }).then(function () {
-      /* Double GC pass: first sweep collects the deferred release queue from
-         chain teardown, second sweep catches weak refs promoted during the
-         first.  The 50ms micro-spin between passes lets the deferred-sweep
-         timer fire on PS4's single-threaded WebKit GC. */
+      /* Triple GC pass: first sweep collects the deferred release queue from
+         chain teardown, second catches weak refs promoted during the first,
+         third catches objects released by weak-ref callbacks.  The 80ms
+         micro-spin between passes gives PS4's single-threaded WebKit GC
+         enough time for the deferred-sweep timer to fire and coalesce. */
       try {
         if (typeof gc === "function") gc();
         else if (W && typeof W.gc === "function") W.gc();
       } catch (_) {}
-      return new Promise(function (r) { setTimeout(r, 50); });
+      return new Promise(function (r) { setTimeout(r, 80); });
+    }).then(function () {
+      try {
+        if (typeof gc === "function") gc();
+        else if (W && typeof W.gc === "function") W.gc();
+      } catch (_) {}
+      return new Promise(function (r) { setTimeout(r, 80); });
     }).then(function () {
       try {
         if (typeof gc === "function") gc();
