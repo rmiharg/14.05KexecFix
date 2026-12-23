@@ -2,69 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>MERIDIAN // PS4 14.05 ROOT LOADER</title>
+<title>RMiHARG // PS4 14.05 ROOT LOADER</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#040706;color:#9dab9f}
+html,body{margin:0;min-height:100%;background:#04050a;color:#9da4b8}
 body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:22px 16px 36px;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(70,255,140,.11), transparent 55%),
-    repeating-linear-gradient(0deg, rgba(90,255,155,.028) 0 1px, transparent 1px 4px),
-    #040706}
-.loader{position:relative;max-width:900px;margin:3vh auto 0;padding:30px 34px 28px;border:1px solid #1b3a29;
-  background:linear-gradient(180deg,#08110c 0%,#050a07 100%);
-  box-shadow:0 0 0 1px #020403,0 0 46px rgba(45,255,130,.08),0 24px 70px #000c;overflow:hidden}
-.loader:before,.loader:after{content:"";position:absolute;width:20px;height:20px;border:2px solid #42e07a;opacity:.9}
+    radial-gradient(ellipse at 50% -10%, rgba(100,140,255,.11), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(100,160,255,.028) 0 1px, transparent 1px 4px),
+    #04050a}
+.loader{position:relative;max-width:900px;margin:3vh auto 0;padding:30px 34px 28px;border:1px solid #1b2a4a;
+  background:linear-gradient(180deg,#080c18 0%,#050710 100%);
+  box-shadow:0 0 0 1px #020308,0 0 46px rgba(80,130,255,.08),0 24px 70px #000c;overflow:hidden}
+.loader:before,.loader:after{content:"";position:absolute;width:20px;height:20px;border:2px solid #4a8aff;opacity:.9}
 .loader:before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .loader:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 .ldr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
 .ldr-brand{display:flex;align-items:center;flex-wrap:wrap;min-height:46px}
-.ldr-mark{width:34px;height:34px;border:2px solid #45e284;transform:rotate(45deg);margin:0 18px 0 4px;
-  display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(50,230,130,.28);flex:0 0 auto}
-.ldr-mark i{transform:rotate(-45deg);font-style:normal;font-weight:700;color:#eafff1;font-size:19px;letter-spacing:-1px}
-.ldr-name{font-size:27px;font-weight:700;letter-spacing:9px;color:#eafff1;text-shadow:0 0 18px rgba(70,240,150,.25)}
-.ldr-sub{margin-left:14px;font-size:11px;letter-spacing:2px;color:#5f9276}
-.ldr-state{min-width:118px;text-align:center;border:1px solid #2a4a37;background:#050906;color:#8b9690;
+.ldr-mark{width:34px;height:34px;border:2px solid #4a8aff;transform:rotate(45deg);margin:0 18px 0 4px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(74,138,255,.35);flex:0 0 auto}
+.ldr-mark i{transform:rotate(-45deg);font-style:normal;font-weight:700;color:#e0eaff;font-size:19px;letter-spacing:-1px}
+.ldr-name{font-size:27px;font-weight:700;letter-spacing:9px;color:#e0eaff;text-shadow:0 0 18px rgba(74,138,255,.3)}
+.ldr-sub{margin-left:14px;font-size:11px;letter-spacing:2px;color:#5f72a0}
+.ldr-state{min-width:118px;text-align:center;border:1px solid #2a3a5a;background:#050810;color:#8b90a0;
   padding:7px 12px;font-size:12px;letter-spacing:2px;margin-left:12px}
 .ldr-state.state-loading{color:#e9c46a;border-color:#5a4724;background:#0f0b03}
-.ldr-state.state-complete{color:#54ef92;border-color:#2f8f56;background:#06140c;box-shadow:0 0 18px rgba(60,240,140,.18)}
+.ldr-state.state-complete{color:#54b4ef;border-color:#2f6a8f;background:#060e18;box-shadow:0 0 18px rgba(60,160,240,.18)}
 .ldr-state.state-failed,.ldr-state.state-locked{color:#ff6666;border-color:#7a2c2c;background:#160606;box-shadow:0 0 18px rgba(255,80,80,.14)}
 .ldr-state.state-check{color:#f0a35e;border-color:#6d4a25;background:#130c04}
-.ldr-rule{height:1px;background:linear-gradient(90deg,#2f7d52,#183526 55%,transparent);margin:14px 0 5px}
+.ldr-rule{height:1px;background:linear-gradient(90deg,#2f52a0,#182a50 55%,transparent);margin:14px 0 5px}
 .ldr-stages{list-style:none;margin:0;padding:0}
-.ldr-stages li{display:flex;align-items:center;min-height:52px;padding:8px 2px;border-bottom:1px solid #102018;
-  color:#68736c;font-size:19px;letter-spacing:.4px}
-.ldr-box{width:50px;flex:0 0 50px;font-weight:700;color:#4d5952}
+.ldr-stages li{display:flex;align-items:center;min-height:52px;padding:8px 2px;border-bottom:1px solid #101828;
+  color:#687088;font-size:19px;letter-spacing:.4px}
+.ldr-box{width:50px;flex:0 0 50px;font-weight:700;color:#4d5570}
 .ldr-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ldr-meta{margin-left:auto;font-size:10px;letter-spacing:2px;color:#2f3d35;padding-left:12px}
-.ldr-stages li.active{color:#dfffea}
-.ldr-stages li.active .ldr-box{color:#c9ffe0}
-.ldr-stages li.ok{color:#54ef92}
-.ldr-stages li.ok .ldr-box{color:#54ef92;text-shadow:0 0 12px rgba(70,240,150,.35)}
+.ldr-meta{margin-left:auto;font-size:10px;letter-spacing:2px;color:#2f3550;padding-left:12px}
+.ldr-stages li.active{color:#dfe8ff}
+.ldr-stages li.active .ldr-box{color:#c0d4ff}
+.ldr-stages li.ok{color:#54b4ef}
+.ldr-stages li.ok .ldr-box{color:#54b4ef;text-shadow:0 0 12px rgba(74,160,240,.35)}
 .ldr-stages li.fail{color:#ff6060}
 .ldr-stages li.fail .ldr-box{color:#ff6060;text-shadow:0 0 12px rgba(255,90,90,.35)}
-.ldr-progress{height:3px;background:#0d1b13;margin:18px 0 14px;overflow:hidden}
-.ldr-progress i{display:block;height:100%;width:0;background:#42e07a}
+.ldr-progress{height:3px;background:#0d1320;margin:18px 0 14px;overflow:hidden}
+.ldr-progress i{display:block;height:100%;width:0;background:#4a8aff}
 #test-start[data-state="failed"] .ldr-progress i,#test-start[data-state="locked"] .ldr-progress i{background:#ff5b5b}
-#test-start[data-state="complete"] .ldr-progress i{box-shadow:0 0 14px rgba(60,240,140,.6)}
-.ldr-message{min-height:24px;margin:0 0 18px;color:#91a49a;font-size:14px;letter-spacing:.3px}
+#test-start[data-state="complete"] .ldr-progress i{box-shadow:0 0 14px rgba(74,138,255,.6)}
+.ldr-message{min-height:24px;margin:0 0 18px;color:#91a0b4;font-size:14px;letter-spacing:.3px}
 .ldr-actions{margin-top:2px}
-.startbtn{display:block;width:100%;padding:22px 24px;border:1px solid #3ee07f;background:#0b2417;color:#eafff1;
+.startbtn{display:block;width:100%;padding:22px 24px;border:1px solid #4a8aff;background:#0b1428;color:#e0eaff;
   font:700 21px/1.25 "Cascadia Mono","Consolas","Courier New",monospace;letter-spacing:1px;text-align:left;cursor:pointer}
-.startbtn:before{content:"> ";color:#42e07a}
-.startbtn:hover,.startbtn:focus{background:#123d24;border-color:#9cffc8;outline:2px solid #42e07a;outline-offset:2px}
-.startbtn:active{background:#17502f}
-.startbtn:disabled{opacity:.35;cursor:default;border-color:#274231;background:#07110b;color:#7e8f84}
-.startbtn:disabled:before{color:#3a5545}
-#out{display:block!important;font-size:10px;max-height:35vh;overflow-y:auto;background:#0a0a0a;color:#0f0;padding:8px;margin-top:8px;white-space:pre-wrap;word-break:break-all;border:1px solid #1a3a1a;border-radius:4px}
+.startbtn:before{content:"> ";color:#4a8aff}
+.startbtn:hover,.startbtn:focus{background:#122450;border-color:#8ab8ff;outline:2px solid #4a8aff;outline-offset:2px}
+.startbtn:active{background:#173060}
+.startbtn:disabled{opacity:.35;cursor:default;border-color:#273a58;background:#070c18;color:#7e8498}
+.startbtn:disabled:before{color:#3a4568}
+.ldr-credit{margin-top:16px;padding-top:12px;border-top:1px solid #1b2a4a;text-align:center;font-size:11px;color:#5f72a0;letter-spacing:1px}
+.ldr-credit a{color:#4a8aff;text-decoration:none}
+.ldr-credit a:hover{text-decoration:underline;color:#8ab8ff}
+#out{display:block!important;font-size:10px;max-height:35vh;overflow-y:auto;background:#06080e;color:#6aa0e0;padding:8px;margin-top:8px;white-space:pre-wrap;word-break:break-all;border:1px solid #1b2a4a;border-radius:4px}
 </style>
 </head>
 <body>
 <div id="test-start" class="loader" data-state="ready">
   <div class="ldr-top">
     <div class="ldr-brand">
-      <span class="ldr-mark" aria-hidden="true"><i>M</i></span>
-      <span class="ldr-name">MERIDIAN</span>
+      <span class="ldr-mark" aria-hidden="true"><i>R</i></span>
+      <span class="ldr-name">RMiHARG</span>
       <span class="ldr-sub">PS4 14.05 // ROOT LOADER</span>
     </div>
     <div id="loader-state" class="ldr-state state-ready">READY</div>
@@ -85,8 +88,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
   <div id="start-actions" class="ldr-actions">
     <button id="start-root-auto" class="startbtn" type="button">ROOT (uid=0) // LOAD</button>
   </div>
+  <div class="ldr-credit">RMiHARG // <a href="https://twitter.com/DanielMakesKits" target="_blank">@DanielMakesKits</a></div>
 </div>
-<pre id="out" style="display:block;font-size:10px;max-height:40vh;overflow-y:auto;background:#111;color:#0f0;padding:6px;margin-top:8px;white-space:pre-wrap;word-break:break-all">idle</pre>
+<pre id="out" style="font-size:10px;max-height:40vh;overflow-y:auto;background:#06080e;color:#6aa0e0;padding:6px;margin-top:8px;white-space:pre-wrap;word-break:break-all">idle</pre>
 <script>
 /* Remote log relay — fires to ntfy.sh via XHR/fetch/sendBeacon.
    PS4 WebKit may lack sendBeacon; XHR POST text/plain is a CORS
@@ -4258,7 +4262,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
 (function () {
   var p = new URLSearchParams(location.search);
   if (p.get("run") === "1") return;
-  try { document.title = "MERIDIAN // PS4 14.05 LOADER"; } catch (_) {}
+  try { document.title = "RMiHARG // PS4 14.05 LOADER"; } catch (_) {}
   var btn = document.getElementById("start-root-auto");
   var status = document.getElementById("start-status");
   if (!btn) return;
@@ -4350,7 +4354,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       window.MeridianLoader.setStage("memory", "active");
       window.MeridianLoader.setMessage("Loading.");
     }
-    try { document.title = "MERIDIAN // LOADING"; } catch (_) {}
+    try { document.title = "RMiHARG // LOADING"; } catch (_) {}
     setTimeout(function () {
       try {
         sessionStorage.removeItem("cveUrefRunStarted");
