@@ -56,7 +56,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
 .startbtn:active{background:#17502f}
 .startbtn:disabled{opacity:.35;cursor:default;border-color:#274231;background:#07110b;color:#7e8f84}
 .startbtn:disabled:before{color:#3a5545}
-#out{display:none!important}
+#out{display:block!important;font-size:10px;max-height:35vh;overflow-y:auto;background:#0a0a0a;color:#0f0;padding:8px;margin-top:8px;white-space:pre-wrap;word-break:break-all;border:1px solid #1a3a1a;border-radius:4px}
 </style>
 </head>
 <body>
@@ -698,6 +698,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     lastLogTag = String(tag || "");
     const s = tag + (detail ? " " + detail : "");
     out.textContent += "\n" + s;
+    try { out.scrollTop = out.scrollHeight; } catch (_) {}
     try {
       if (tag === "CHAIN-DONE" && window.MeridianLoader && window.MeridianLoader.beginQuiet)
         window.MeridianLoader.beginQuiet();

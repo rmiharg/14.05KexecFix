@@ -236,7 +236,7 @@
     try {
       var out = W.document && W.document.getElementById
         ? W.document.getElementById("out") : null;
-      if (out) out.textContent += "\n" + s;
+      if (out) { out.textContent += "\n" + s; out.scrollTop = out.scrollHeight; }
     } catch (_) {}
     try {
       if (W.navigator && W.navigator.sendBeacon)
