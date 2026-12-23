@@ -4251,9 +4251,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
      verified automatically above. One click runs the chain + KQ + ROOT with
      up to three trials. */
   var qAuto = "run=1&local1=DFHeiW5-A-SONY&s1Attempts=5&s2Attempts=8&s3Attempts=8&s4Attempts=8&abLens=128&abPerEntry=64&readBytes=1024&strCount=1536&s5Attempts=6&flushCount=0&auto=1&autoMax=7&cellscan=1&cellMax=8388608&cellTargets=4&cellHits=32&cellAny=1&scanBytes=4194304&smallScanBytes=4194304&cellpivot=1&rip=1&cellpivotApi=1&cellEarlyAb=1&cellNeedView=1&cellScanBudgetMs=45000&abScanMax=16777216&viewCellScanMax=20971520&baseScan=33554432&envtest=1&persistsetup=1&persistcall=1&v=env157&oob=1&dry=1&aio=1&aioN=64&reuse=1&s2range=cjk&s2restore=1&s6pool=12&cellAnyFirst=1&cellAnyProbe=0&smallMarkerHits=4096&smallMarkerMinScan=1048576&cellAnyMax=8388608&abRefMax=4&viewCellScan=0&s1parityTries=8";
-  var qRootAuto = qAuto.replace("aioN=64", "aioN=32")
-    .replace("auto=1&autoMax=7", "auto=1&autoMax=3") +
-    "&kq=1&autoroot=1&trimchain=1&root=1";
+  var qRootAuto = qAuto
+    .replace("auto=1&autoMax=7", "auto=1&autoMax=5") +
+    "&kq=1&autoroot=1&trimchain=1&root=1&kqtrace=4&hentrace=1";
 
   btn.onclick = function () {
     if (applyRootLock()) return;
