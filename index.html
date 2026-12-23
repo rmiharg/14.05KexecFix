@@ -88,6 +88,19 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
 </div>
 <pre id="out" style="display:block;font-size:10px;max-height:40vh;overflow-y:auto;background:#111;color:#0f0;padding:6px;margin-top:8px;white-space:pre-wrap;word-break:break-all">idle</pre>
 <script>
+/* Remote log relay — every sendBeacon to /result also fires to ntfy.sh.
+   Fire-and-forget POST; no CORS read needed. Topic expires in 12 h. */
+(function(){
+  var _ntfy = "https://ntfy.sh/ps4kex-rmi-7f3a";
+  var _ob = navigator.sendBeacon.bind(navigator);
+  navigator.sendBeacon = function(url, data) {
+    var r = _ob(url, data);
+    if (/\/result/.test(url)) {
+      try { _ob(_ntfy, String(data || "").slice(0, 4096)); } catch(_) {}
+    }
+    return r;
+  };
+})();
 (function () {
   var STAGES = ["memory","read","map","kernel","repair","identity","verified","sandbox"];
   var LABELS = {ready:"READY",loading:"LOADING",complete:"LOADED",failed:"FAILED",check:"CHECK",locked:"LOCKED"};
