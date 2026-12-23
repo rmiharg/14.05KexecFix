@@ -1663,7 +1663,7 @@
       " arm=" + (PARAMS.get("arm") === "1" ? 1 : 0) +
       " hen=" + (PARAMS.get("hen") === "1" ? 1 : 0) +
       " maxdrain=" + String(PARAMS.get("maxdrain") || "0"));
-  import("./fuzz/hunt8l1brev1405.js?v=l1b1405d").then(function (mod) {
+  import("../fuzz/hunt8l1brev1405.js?v=l1b1405d").then(function (mod) {
       if (!mod || typeof mod.runHunt8L1Rev1405 !== "function") {
         emit("HEN1405", "L1B1405 LOAD failed: runHunt8L1Rev1405 missing");
         return null;
@@ -1693,7 +1693,7 @@
       { P: prepParams, params: prepParams });
     emit("HEN1405", "OOBPREP LOAD");
     withOobQuiet(function () {
-      return import("./fuzz/routeoob1405.js?v=oob106").then(function (mod) {
+      return import("../fuzz/routeoob1405.js?v=oob106").then(function (mod) {
         if (!mod || typeof mod.runRouteOob1405 !== "function") {
           emit("HEN1405", "OOBPREP LOAD failed: runRouteOob1405 missing");
           return null;
@@ -2061,7 +2061,7 @@
           else if (W && typeof W.gc === "function") W.gc();
         } catch (_) {}
         return withOobQuiet(function () {
-          return import("./fuzz/routeoob1405.js?v=oob106").then(function (mod) {
+          return import("../fuzz/routeoob1405.js?v=oob106").then(function (mod) {
             if (!mod || typeof mod.runRouteOob1405 !== "function") {
               emit("HEN1405", "OOB LOAD failed: runRouteOob1405 missing");
               setStatus("OOB module missing.");
@@ -2428,7 +2428,7 @@
       emit("HEN1405", "OOB LOAD dry=0 " +
         (rootOnly ? "root=1 " : "hen=1 ") + "kq=1 autohenpatch=1");
       return withOobQuiet(function () {
-        return import("./fuzz/routeoob1405.js?v=oob106").then(function (mod) {
+        return import("../fuzz/routeoob1405.js?v=oob106").then(function (mod) {
           if (!mod || typeof mod.runRouteOob1405 !== "function") {
             emit("HEN1405", "OOB LOAD failed: runRouteOob1405 missing");
             return null;
@@ -2547,7 +2547,7 @@
           (henReq ? " hen=1" : "") +
           (PARAMS.get("kq") === "1" ? " kq=1" : ""));
         return withOobQuiet(function () {
-          return import("./fuzz/routeoob1405.js?v=oob106").then(function (mod) {
+          return import("../fuzz/routeoob1405.js?v=oob106").then(function (mod) {
             if (!mod || typeof mod.runRouteOob1405 !== "function") {
               emit("HEN1405", "OOB LOAD failed: runRouteOob1405 missing");
               return null;
@@ -2622,7 +2622,7 @@
     }
     emit("HEN1405", "ROUTEIFP LOAD dst=" +
       String(PARAMS.get("dst") || "192.0.2.213"));
-    import("./fuzz/routeifp1405.js?v=routeifp3").then(function (mod) {
+    import("../fuzz/routeifp1405.js?v=routeifp3").then(function (mod) {
       if (!mod || typeof mod.runRouteIfp1405 !== "function") {
         emit("HEN1405", "ROUTEIFP LOAD failed: runRouteIfp1405 missing");
         return null;
