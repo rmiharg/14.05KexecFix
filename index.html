@@ -2080,7 +2080,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     try {
       const smallMarkerSizes = (params.get("smallMarkerSizes") || "32,40,48,56")
         .split(",").map(function (v) { return Math.max(8, parseInt(v, 10) || 32); });
-      const smallMarkerCounts = (params.get("smallMarkerCounts") || "4096,64,64,64")
+      const smallMarkerCounts = (params.get("smallMarkerCounts") || "6144,128,128,128")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const smallKeep = [];
       smallMarkerKeepRef = smallKeep;
@@ -2102,9 +2102,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       }
       keepAlive.push(smallKeep);
 
-      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,4096,65536")
+      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192,65536")
         .split(",").map(function (v) { return Math.max(64, parseInt(v, 10) || 64); });
-      const markerCounts = (params.get("markerCounts") || "64,64,64,64,32,16,4")
+      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,32,24,16,8")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const markerKeep = [];
       markerKeepRef = markerKeep;
@@ -2175,7 +2175,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     if (p6v > 0) {
       const seenPtr = {};
       let followN = 0;
-      for (let off = 0; off + 8 <= 1024; off += 8) {
+      for (let off = 0; off + 8 <= 2048; off += 8) {
         const qv = qwordNum(hitString, off);
         const hi = Math.floor(qv / 4294967296);
         if (hi !== 2 || (qv % 8) !== 0) continue;
@@ -2184,7 +2184,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
         if (delta <= 0 || delta + 128 >= hugeLen) continue;
         if (seenPtr[qv]) continue;
         seenPtr[qv] = 1;
-        if (followN >= 8) break;
+        if (followN >= 16) break;
         followN++;
         followDeltas.push(delta);
         let fhex = "";
@@ -2284,13 +2284,13 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     try {
       const markerKeep = markerKeepRef || [];
       const smallKeep = smallMarkerKeepRef || [];
-      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,4096,65536")
+      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192,65536")
         .split(",").map(function (v) { return Math.max(64, parseInt(v, 10) || 64); });
-      const markerCounts = (params.get("markerCounts") || "64,64,64,64,32,16,4")
+      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,32,24,16,8")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const smallMarkerSizes = (params.get("smallMarkerSizes") || "32,40,48,56")
         .split(",").map(function (v) { return Math.max(8, parseInt(v, 10) || 32); });
-      const smallMarkerCounts = (params.get("smallMarkerCounts") || "4096,64,64,64")
+      const smallMarkerCounts = (params.get("smallMarkerCounts") || "6144,128,128,128")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
 
       const scanBytes = Math.max(8, parseInt(params.get("scanBytes") || "1048576", 10));
@@ -2824,7 +2824,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     // ---------------- Stage 7: fake FCF -> fake FontRanges -> fake FontAccessor -> ROP ----------------
     if (params.get("rip") === "1") {
       try {
-        if (!bestBase || (bestBaseVotes < 2 && modCount < 2)) {
+        if (!bestBase || bestBaseVotes < 1 || (bestBaseVotes < 2 && modCount < 4)) {
           log("S7-SKIP", "base invalid votes=" + bestBaseVotes + " best=" + hex(bestBase) +
               " modCount=" + modCount);
           log("CHAIN-STOP", "stage7 base invalid votes=" + bestBaseVotes +
@@ -4306,7 +4306,13 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     .replace("s1Attempts=5", "s1Attempts=8")
     .replace("s2Attempts=8", "s2Attempts=12")
     .replace("s3Attempts=8", "s3Attempts=12")
-    .replace("s4Attempts=8", "s4Attempts=12") +
+    .replace("s4Attempts=8", "s4Attempts=12")
+    .replace("cellHits=32", "cellHits=48")
+    .replace("cellTargets=4", "cellTargets=6")
+    .replace("s6pool=12", "s6pool=16")
+    .replace("smallMarkerHits=4096", "smallMarkerHits=6144")
+    .replace("cellScanBudgetMs=45000", "cellScanBudgetMs=60000")
+    .replace("abScanMax=16777216", "abScanMax=33554432") +
     "&kq=1&autoroot=1&trimchain=1&root=1&kqtrace=4&hentrace=1";
 
   btn.onclick = function () {
