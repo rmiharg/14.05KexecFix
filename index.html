@@ -544,6 +544,22 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
   const s5Attempts = Math.max(1, parseInt(params.get("s5Attempts") || "6", 10));
   const s6PoolTarget = Math.max(2, parseInt(params.get("s6pool") || "12", 10));
   const out = document.getElementById("out");
+  function openLogTab() {
+    try {
+      var logText = out ? out.textContent : "(no log)";
+      var html = "<!doctype html><html><head><title>RMiHARG // FAIL LOG</title>" +
+        "<style>*{margin:0;padding:0}body{background:#06080e;color:#6aa0e0;" +
+        "font:11px/1.5 monospace;padding:12px;word-break:break-all;white-space:pre-wrap}" +
+        "h1{color:#4a8aff;font-size:14px;margin-bottom:8px;letter-spacing:2px}" +
+        ".ts{color:#3a5080}</style></head><body>" +
+        "<h1>RMiHARG FAIL LOG</h1>" +
+        "<span class=\"ts\">" + new Date().toISOString() + "</span>\n\n" +
+        logText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") +
+        "</body></html>";
+      var w = window.open("about:blank", "_blank");
+      if (w) { w.document.write(html); w.document.close(); }
+    } catch (_) {}
+  }
   const psUA = /PlayStation/.test(navigator.userAgent);
   // Auto-reload is explicit-only (auto=1).  autoMax is the TOTAL trial cap
   // for this click: 3 means trial 1, 2, 3 at most, then AUTO-STOP.  The normal
@@ -754,6 +770,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       try {
         out.textContent += "\nSingle-attempt mode: restart the browser/console before trying again.\n";
       } catch (_) {}
+      openLogTab();
       return;
     }
     // env141: keep auto-reload for every CHAIN-STOP. The env139 OOM-looking
@@ -771,6 +788,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       out.textContent += "\n" + s;
       try { navigator.sendBeacon("/result", "CVE-UREF2 " + s + " rid=" + runId + "\n"); } catch (_) {}
       try { if (window.MeridianLoader && window.MeridianLoader.notify) window.MeridianLoader.notify("AUTO-STOP", reason); } catch (_) {}
+      openLogTab();
       try { history.replaceState(null, "", "./index.html"); } catch (_) {}
       return;
     }
