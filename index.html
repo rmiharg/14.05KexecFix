@@ -4315,6 +4315,14 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     .replace("abScanMax=16777216", "abScanMax=33554432") +
     "&kq=1&autoroot=1&trimchain=1&root=1&kqtrace=4&hentrace=1";
 
+  /* Auto-run: fire the ROOT button 5 seconds after page load when no
+     chain is already in progress (i.e. the landing page, not a retry). */
+  if (!new URLSearchParams(location.search).get("run")) {
+    setTimeout(function () {
+      if (btn && !btn.disabled) btn.click();
+    }, 5000);
+  }
+
   btn.onclick = function () {
     if (applyRootLock()) return;
     try {
