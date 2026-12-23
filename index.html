@@ -403,8 +403,8 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
         "CVE-UREF2 CHAIN-LOCK-REFUSED rooted=" + (__rootLocked ? 1 : 0) +
         " group=" + (__groupLocked ? 1 : 0) + " retry=" + __lockRetry + "\n");
     } catch (_) {}
-    try { location.replace("/index.html"); }
-    catch (_) { try { location.href = "/index.html"; } catch (__) {} }
+    try { location.replace("./index.html"); }
+    catch (_) { try { location.href = "./index.html"; } catch (__) {} }
     return;
   }
 
@@ -432,7 +432,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       try {
         const __ref = new URL(document.referrer);
         __landing = __ref.origin === location.origin &&
-          (__ref.pathname === "/" || __ref.pathname === "/index.html");
+          (__ref.pathname.endsWith("/") || __ref.pathname.endsWith("/index.html"));
       } catch (_) {}
       if (__landing && !__prior) {
         __armed = true;
@@ -452,8 +452,8 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       try {
         navigator.sendBeacon("/result", "CVE-UREF2 RESTORE-REFUSED no-arm-token\n");
       } catch (_) {}
-      try { location.replace("/index.html"); }
-      catch (_) { try { location.href = "/index.html"; } catch (__) {} }
+      try { location.replace("./index.html"); }
+      catch (_) { try { location.href = "./index.html"; } catch (__) {} }
       return;
     }
   }
@@ -722,7 +722,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       out.textContent += "\n" + s;
       try { navigator.sendBeacon("/result", "CVE-UREF2 " + s + " rid=" + runId + "\n"); } catch (_) {}
       try { if (window.MeridianLoader && window.MeridianLoader.notify) window.MeridianLoader.notify("AUTO-STOP", reason); } catch (_) {}
-      try { history.replaceState(null, "", "/index.html"); } catch (_) {}
+      try { history.replaceState(null, "", "./index.html"); } catch (_) {}
       return;
     }
     const nextRetry = autoRetry + 1;
@@ -4287,12 +4287,12 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
         sessionStorage.removeItem("cveUrefRunStarted");
         sessionStorage.setItem("cveUrefArm", "1");
       } catch (_) {}
-      location.href = "/index.html?" + qRootAuto;
+      location.href = "./index.html?" + qRootAuto;
     }, 1200);
   };
 })();
 </script>
-<script src="/meridian/meridian1405.js?v=157"></script>
+<script src="./meridian/meridian1405.js?v=157"></script>
 </body>
 </html>
 
