@@ -1040,7 +1040,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
        3. Short spin (sub-ms) to let any deferred sweeper runs complete.
      The pulse count is intentionally small (256 buffers) so it finishes in
      under 1ms and doesn't itself fragment the heap. */
-  const groomPulseCount = 512;
+  const groomPulseCount = 384;
   const groomPulseSize = 128;      // 0x80, same as FontCascadeFonts
   function groomHeap(label) {
     // pulse: allocate + deref to push freelists forward
@@ -1941,12 +1941,22 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     }
     if (stringHit < 0) {
       const h0ab = findH0ArrayBuffer(s3a.groups);
-      log("S3-STRING-NOHIT", "attempt=" + a + " strings=" + activeStringSpray.length +
+      log("S3-STRING-NOHIT", "attempt=" + a + "/" + s3Attempts + " strings=" + activeStringSpray.length +
           " H0=" + hex(H0) + " abWrite=true h0ab=" + (h0ab ? 1 : 0));
       if (h0ab)
         log("S3-H0-AB", "abLen=" + h0ab.abLen + " idx=" + h0ab.idx + " q14=" + hex(h0ab.q14));
-      log("CHAIN-STOP", "stage3 no string at H0 after AB write");
-      return;
+      s3a.dispose();
+      /* Recovery: groom + extra string spray into the 0x80 bucket so a
+         subsequent S3 attempt has more chances to find H0 reclaimed. */
+      groomHeap("s3-nohit-" + a);
+      var extraCount = 256;
+      for (var ri = 0; ri < extraCount; ri++) {
+        var pad = "";
+        for (var pi = 0; pi < 108; pi++) pad += "\x11";
+        activeStringSpray.push(pad);
+      }
+      log("S3-NOHIT-RECOVERY", "extra=" + extraCount + " total=" + activeStringSpray.length);
+      continue;
     }
     s3 = s3a;
     s3Ab = ab3;
@@ -2103,7 +2113,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     try {
       const smallMarkerSizes = (params.get("smallMarkerSizes") || "32,40,48,56")
         .split(",").map(function (v) { return Math.max(8, parseInt(v, 10) || 32); });
-      const smallMarkerCounts = (params.get("smallMarkerCounts") || "6144,128,128,128")
+      const smallMarkerCounts = (params.get("smallMarkerCounts") || "4096,128,128,128")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const smallKeep = [];
       smallMarkerKeepRef = smallKeep;
@@ -2125,9 +2135,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
       }
       keepAlive.push(smallKeep);
 
-      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192,65536")
+      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192")
         .split(",").map(function (v) { return Math.max(64, parseInt(v, 10) || 64); });
-      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,32,24,16,8")
+      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,16,12,8")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const markerKeep = [];
       markerKeepRef = markerKeep;
@@ -2307,13 +2317,13 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     try {
       const markerKeep = markerKeepRef || [];
       const smallKeep = smallMarkerKeepRef || [];
-      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192,65536")
+      const markerSizes = (params.get("markerSizes") || "64,128,256,512,1024,2048,4096,8192")
         .split(",").map(function (v) { return Math.max(64, parseInt(v, 10) || 64); });
-      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,32,24,16,8")
+      const markerCounts = (params.get("markerCounts") || "128,128,96,96,48,16,12,8")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
       const smallMarkerSizes = (params.get("smallMarkerSizes") || "32,40,48,56")
         .split(",").map(function (v) { return Math.max(8, parseInt(v, 10) || 32); });
-      const smallMarkerCounts = (params.get("smallMarkerCounts") || "6144,128,128,128")
+      const smallMarkerCounts = (params.get("smallMarkerCounts") || "4096,128,128,128")
         .split(",").map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
 
       const scanBytes = Math.max(8, parseInt(params.get("scanBytes") || "1048576", 10));
@@ -4323,9 +4333,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
   /* Single-button ROOT loader. The mode is fixed; a fresh browser session is
      verified automatically above. One click runs the chain + KQ + ROOT with
      up to three trials. */
-  var qAuto = "run=1&local1=DFHeiW5-A-SONY&s1Attempts=5&s2Attempts=8&s3Attempts=8&s4Attempts=8&abLens=128&abPerEntry=64&readBytes=1024&strCount=1536&s5Attempts=6&flushCount=0&auto=1&autoMax=7&cellscan=1&cellMax=8388608&cellTargets=4&cellHits=32&cellAny=1&scanBytes=4194304&smallScanBytes=4194304&cellpivot=1&rip=1&cellpivotApi=1&cellEarlyAb=1&cellNeedView=1&cellScanBudgetMs=45000&abScanMax=16777216&viewCellScanMax=20971520&baseScan=33554432&envtest=1&persistsetup=1&persistcall=1&v=env157&oob=1&dry=1&aio=1&aioN=64&reuse=1&s2range=cjk&s2restore=1&s6pool=12&cellAnyFirst=1&cellAnyProbe=0&smallMarkerHits=4096&smallMarkerMinScan=1048576&cellAnyMax=8388608&abRefMax=4&viewCellScan=0&s1parityTries=8";
+  var qAuto = "run=1&local1=DFHeiW5-A-SONY&s1Attempts=5&s2Attempts=8&s3Attempts=8&s4Attempts=8&abLens=128&abPerEntry=64&readBytes=1024&strCount=1536&s5Attempts=6&flushCount=0&auto=1&autoMax=7&cellscan=1&cellMax=8388608&cellTargets=4&cellHits=32&cellAny=1&scanBytes=4194304&smallScanBytes=4194304&cellpivot=1&rip=1&cellpivotApi=1&cellEarlyAb=1&cellNeedView=1&cellScanBudgetMs=45000&abScanMax=16777216&viewCellScanMax=20971520&baseScan=33554432&envtest=1&persistsetup=1&persistcall=1&v=env157&oob=1&dry=1&aio=1&aioN=64&reuse=1&s2range=cjk&s2restore=1&s6pool=12&cellAnyFirst=1&cellAnyProbe=1&smallMarkerHits=4096&smallMarkerMinScan=1048576&cellAnyMax=8388608&abRefMax=4&viewCellScan=1&s1parityTries=8";
   var qRootAuto = qAuto
-    .replace("strCount=1536", "strCount=2560")
+    .replace("strCount=1536", "strCount=2048")
     .replace("s1Attempts=5", "s1Attempts=8")
     .replace("s2Attempts=8", "s2Attempts=12")
     .replace("s3Attempts=8", "s3Attempts=12")
@@ -4335,7 +4345,9 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     .replace("s6pool=12", "s6pool=16")
     .replace("smallMarkerHits=4096", "smallMarkerHits=6144")
     .replace("cellScanBudgetMs=45000", "cellScanBudgetMs=60000")
-    .replace("abScanMax=16777216", "abScanMax=33554432") +
+    .replace("abScanMax=16777216", "abScanMax=33554432")
+    .replace("cellMax=8388608", "cellMax=16777216")
+    .replace("cellAnyMax=8388608", "cellAnyMax=16777216") +
     "&kq=1&autoroot=1&trimchain=1&root=1&kqtrace=4&hentrace=1";
 
   /* Auto-run: fire the ROOT button 5 seconds after page load when no
