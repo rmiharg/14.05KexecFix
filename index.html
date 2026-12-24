@@ -3769,7 +3769,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
                               Math.max(0, parseInt(params.get("abScanMax") ||
                                 "16777216", 10) || 0));
                             const abRefMax = Math.max(1,
-                              parseInt(params.get("abRefMax") || "1", 10) || 1);
+                              parseInt(params.get("abRefMax") || "8", 10) || 8);
                             const implLo = implNum % 4294967296;
                             const implHi = Math.floor(implNum / 4294967296);
                             let abPos = 0;
@@ -4347,7 +4347,7 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
   /* Single-button ROOT loader. The mode is fixed; a fresh browser session is
      verified automatically above. One click runs the chain + KQ + ROOT with
      up to three trials. */
-  var qAuto = "run=1&local1=DFHeiW5-A-SONY&s1Attempts=5&s2Attempts=8&s3Attempts=8&s4Attempts=8&abLens=128&abPerEntry=48&entries=24&entryCanvases=24&readBytes=1024&strCount=1024&s5Attempts=6&flushCount=0&auto=1&autoMax=7&cellscan=1&cellMax=8388608&cellTargets=4&cellHits=32&cellAny=1&scanBytes=4194304&smallScanBytes=4194304&cellpivot=1&rip=1&cellpivotApi=1&cellEarlyAb=1&cellNeedView=1&cellScanBudgetMs=45000&abScanMax=16777216&viewCellScanMax=20971520&baseScan=33554432&envtest=1&persistsetup=1&persistcall=1&v=env157&oob=1&dry=1&aio=1&aioN=64&reuse=1&s2range=cjk&s2restore=1&s6pool=12&cellAnyFirst=1&cellAnyProbe=1&smallMarkerHits=4096&smallMarkerMinScan=1048576&cellAnyMax=8388608&abRefMax=4&viewCellScan=1&s1parityTries=8";
+  var qAuto = "run=1&local1=DFHeiW5-A-SONY&s1Attempts=5&s2Attempts=8&s3Attempts=8&s4Attempts=8&abLens=128&abPerEntry=48&entries=24&entryCanvases=24&readBytes=1024&strCount=1024&s5Attempts=6&flushCount=0&auto=1&autoMax=7&cellscan=1&cellMax=8388608&cellTargets=4&cellHits=32&cellAny=1&scanBytes=4194304&smallScanBytes=4194304&cellpivot=1&rip=1&cellpivotApi=1&cellEarlyAb=1&cellNeedView=1&cellScanBudgetMs=45000&abScanMax=16777216&viewCellScanMax=20971520&baseScan=33554432&envtest=1&persistsetup=1&persistcall=1&v=env157&oob=1&dry=1&aio=1&aioN=64&reuse=1&s2range=cjk&s2restore=1&s6pool=12&cellAnyFirst=1&cellAnyProbe=1&smallMarkerHits=4096&smallMarkerMinScan=1048576&cellAnyMax=8388608&abRefMax=12&viewCellScan=1&s1parityTries=8";
   var qRootAuto = qAuto
     .replace("strCount=1024", "strCount=1536")
     .replace("s1Attempts=5", "s1Attempts=8")
@@ -4361,7 +4361,8 @@ body{font:16px/1.55 "Cascadia Mono","Consolas","Courier New",monospace;padding:2
     .replace("cellScanBudgetMs=45000", "cellScanBudgetMs=60000")
     .replace("abScanMax=16777216", "abScanMax=33554432")
     .replace("cellMax=8388608", "cellMax=16777216")
-    .replace("cellAnyMax=8388608", "cellAnyMax=16777216") +
+    .replace("cellAnyMax=8388608", "cellAnyMax=16777216")
+    .replace("abRefMax=12", "abRefMax=20") +
     "&kq=1&autoroot=1&trimchain=1&root=1&kqtrace=4&hentrace=1";
 
   /* Auto-run: fire the ROOT button 5 seconds after page load when no
